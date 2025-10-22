@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Speedtest</title>
+    <style>
+        body {
+            background-color: #0b0b19;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .go-circle {
+            width: 160px;
+            height: 160px;
+            border: 2px solid #0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0ff;
+            font-size: 24px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .result {
+            color: #0ff;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="go-circle" onclick="startTest()">GO</div>
+    <div class="result" id="result"></div>
+
+    <script>
+        function startTest() {
+            document.getElementById('result').innerText = "Testing...";
+            fetch('/speedtest')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('result').innerHTML = `
+                        Download: ${data.download}<br>
+                        Upload: ${data.upload}
+                    `;
+                });
+        }
+    </script>
+</body>
+</html>
